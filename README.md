@@ -1,0 +1,62 @@
+# binance-liquidation-price
+
+Exact liquidation price for Binance USD-M futures, computed from Binance's own
+maintenance-margin brackets. One file, Python standard library only, no API key
+needed.
+
+```
+$ python binliq.py BTCUSDT long 20 --size 1000 --entry 100000
+BTCUSDT long 20x, 1,000 USDT at 100,000.00
+bracket 0-300,000 USDT: maintenance 0.40%, max 150x
+liquidation price: 95,381.53  (4.62% from entry)
+```
+
+Checked against the liquidation price Binance reports for a live isolated
+position: identical to the cent.
+
+## Usage
+
+```
+python binliq.py SYMBOL long|short LEVERAGE [--size USDT] [--entry PRICE]
+python binliq.py --account
+```
+
+- `--size` is the notional (quantity x price), 1000 USDT by default. It matters:
+  bigger positions sit in higher brackets and liquidate sooner.
+- `--entry` defaults to the current mark price.
+- `--account` lists your open positions with their distance to liquidation.
+  It reads `BINANCE_API_KEY` and `BINANCE_API_SECRET` from the environment; a
+  read-only key is enough and only GET requests are sent.
+
+## The formula
+
+For one isolated position, fees and funding ignored, Binance publishes:
+
+```
+LP = (WB + cum - side * q * E) / (q * mmr - side * q)
+```
+
+`WB` is the margin in the position (size / leverage), `q` the quantity, `E`
+the entry price, `side` +1 for a long and -1 for a short, and `mmr` / `cum` the
+maintenance margin rate and amount of the bracket that contains the position's
+notional. The brackets come from Binance's public endpoint, so every contract
+is covered and the numbers follow Binance when it changes them.
+
+Cross margin shares the whole wallet between positions: use `--account` to read
+the price Binance computes for those.
+
+## In the browser
+
+The same calculation, for every contract, with a live table by leverage:
+[perpguard.com/binance-liquidation-calculator](https://perpguard.com/binance-liquidation-calculator).
+
+## Alerts
+
+[@PerpGuard_Bot](https://t.me/PerpGuard_Bot) on Telegram sends a free alert at
+10%, 5% and 2% from your liquidation price: send `/alert BTCUSDT 95381`. No API
+key. Disclosure: the bot is made by the author of this tool, and it also offers
+paid automatic margin top-ups on Binance.
+
+## License
+
+MIT
