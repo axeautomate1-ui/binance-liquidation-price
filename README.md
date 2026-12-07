@@ -60,6 +60,13 @@ The same calculation, for every contract, with a live table by leverage:
 key. Disclosure: the bot is made by the author of this tool, and it also offers
 paid automatic margin top-ups on Binance.
 
+## Further reading
+
+- [How to add margin to a Binance Futures position](https://perpguard.com/binance-add-margin), and how far it moves the liquidation price
+- [Stop-loss or liquidation: what each one costs](https://perpguard.com/binance-stop-loss-vs-liquidation)
+- [Liquidated before your liquidation price?](https://perpguard.com/binance-liquidated-before-liquidation-price) Mark price, wrong chart, moving liquidation price
+- [Binance margin call: what it means](https://perpguard.com/binance-margin-call)
+
 ## License
 
 MIT
