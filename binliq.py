@@ -4,7 +4,7 @@ maintenance-margin brackets. Standard library only.
 
     python binliq.py BTCUSDT long 20 --size 1000
     python binliq.py ETHUSDT short 50 --size 25000 --entry 1650
-    python binliq.py --account          # your open positions (read-only key)
+    python binliq.py --account          # your open positions (key with Enable Futures)
 
 Formula (isolated margin, one position, fees and funding ignored), as
 published by Binance:
@@ -18,7 +18,9 @@ position's notional. Checked against the liquidation price Binance reports
 for a live isolated position: identical to the cent.
 
 --account reads BINANCE_API_KEY and BINANCE_API_SECRET from the environment.
-A read-only key is enough; nothing is ever sent but GET requests.
+Binance only lets a key read futures positions when Enable Futures is ticked,
+and that permission also allows trading. This script only sends GET requests:
+it never places, changes or cancels an order. Untick Enable Withdrawals.
 """
 
 from __future__ import annotations
@@ -96,7 +98,7 @@ def fmt(x: float) -> str:
 def account() -> int:
     key, secret = os.environ.get("BINANCE_API_KEY"), os.environ.get("BINANCE_API_SECRET")
     if not key or not secret:
-        print("Set BINANCE_API_KEY and BINANCE_API_SECRET (a read-only key is enough).")
+        print("Set BINANCE_API_KEY and BINANCE_API_SECRET (Enable Futures is needed to read positions; this script only reads).")
         return 2
     positions = [p for p in _signed("/fapi/v2/positionRisk", key, secret)
                  if float(p["positionAmt"]) != 0]
@@ -122,7 +124,7 @@ def main() -> int:
     ap.add_argument("leverage", nargs="?", type=float)
     ap.add_argument("--size", type=float, default=1000.0, help="notional in USDT (default 1000)")
     ap.add_argument("--entry", type=float, help="entry price (default: current mark price)")
-    ap.add_argument("--account", action="store_true", help="your open positions (read-only key)")
+    ap.add_argument("--account", action="store_true", help="your open positions (needs a key with Enable Futures; read only)")
     a = ap.parse_args()
     if a.account:
         return account()

@@ -25,8 +25,11 @@ python binliq.py --account
   bigger positions sit in higher brackets and liquidate sooner.
 - `--entry` defaults to the current mark price.
 - `--account` lists your open positions with their distance to liquidation.
-  It reads `BINANCE_API_KEY` and `BINANCE_API_SECRET` from the environment; a
-  read-only key is enough and only GET requests are sent.
+  It reads `BINANCE_API_KEY` and `BINANCE_API_SECRET` from the environment.
+  Binance only lets a key read futures positions when *Enable Futures* is
+  ticked, and that permission also allows trading: this script only sends GET
+  requests and never places, changes or cancels an order. Keep *Enable
+  Withdrawals* unticked.
 
 ## The formula
 
