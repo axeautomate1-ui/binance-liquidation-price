@@ -64,6 +64,7 @@ paid automatic margin top-ups on Binance.
 
 - [How to add margin to a Binance Futures position](https://perpguard.com/binance-add-margin), and how far it moves the liquidation price
 - [Stop-loss or liquidation: what each one costs](https://perpguard.com/binance-stop-loss-vs-liquidation)
+- [Mark price vs last price, live: the price Binance liquidates on](https://perpguard.com/binance-mark-price)
 - [Liquidated before your liquidation price?](https://perpguard.com/binance-liquidated-before-liquidation-price) Mark price, wrong chart, moving liquidation price
 - [Binance margin call: what it means](https://perpguard.com/binance-margin-call)
 
