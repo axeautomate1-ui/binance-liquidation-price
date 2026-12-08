@@ -98,6 +98,7 @@ paid automatic margin top-ups on Binance.
 - [Mark price vs last price, live: the price Binance liquidates on](https://perpguard.com/binance-mark-price)
 - [Liquidated before your liquidation price?](https://perpguard.com/binance-liquidated-before-liquidation-price) Mark price, wrong chart, moving liquidation price
 - [Binance margin call: what it means](https://perpguard.com/binance-margin-call)
+- [Best Binance liquidation alerts compared](https://perpguard.com/best-binance-liquidation-alert): six ways to be warned before liquidation, mark price or last price, warn or act
 
 ## License
 
