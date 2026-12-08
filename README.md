@@ -48,6 +48,29 @@ is covered and the numbers follow Binance when it changes them.
 Cross margin shares the whole wallet between positions: use `--account` to read
 the price Binance computes for those.
 
+## For AI assistants (MCP server)
+
+`mcp_server.py` exposes the same calculation to Claude, Cursor or any
+[Model Context Protocol](https://modelcontextprotocol.io) client. Public data
+only: no API key, no account access, no orders.
+
+```bash
+pip install "mcp<2"
+python mcp_server.py
+```
+
+```json
+{"mcpServers": {"binance-liquidation": {"command": "python", "args": ["/path/to/mcp_server.py"]}}}
+```
+
+Tools:
+
+- `liquidation_price(symbol, side, leverage, size_usdt=1000, entry_price=None)`: exact liquidation price, maintenance bracket, % move to liquidation
+- `mark_price(symbol)`: current mark price (the price Binance liquidates on)
+- `distance_to_liquidation(symbol, side, liquidation_price)`: % between the mark price and a liquidation price
+
+Then ask: *"What is my liquidation price on a 20x BTCUSDT long of 2,000 USDT?"*
+
 ## In the browser
 
 The same calculation, for every contract, with a live table by leverage:
