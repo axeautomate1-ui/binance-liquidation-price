@@ -60,6 +60,14 @@ The same calculation, for every contract, with a live table by leverage:
 key. Disclosure: the bot is made by the author of this tool, and it also offers
 paid automatic margin top-ups on Binance.
 
+## How to avoid liquidation on Binance Futures (short version)
+
+1. **Know your liquidation price** and keep room between it and the mark price: lower leverage, isolated margin. At 10x a BTCUSDT long is liquidated after a drop of about 9.6%; at 20x after about 4.6%.
+2. **Watch the mark price, not the last price.** Binance liquidates on the mark price; set stop-losses to trigger on it too. [Mark price vs last price, live](https://perpguard.com/binance-mark-price).
+3. **Add margin before it is too late.** On an isolated position, adding margin moves the liquidation price away without closing anything. [How to add margin, with numbers](https://perpguard.com/binance-add-margin).
+4. **Get warned while you are away.** [@PerpGuard_Bot](https://t.me/PerpGuard_Bot) on Telegram messages you at 10%, 5% and 2% from your liquidation price: send `/alert BTCUSDT 52000`. Free, no API key.
+5. **Or let it act.** PerpGuard can also add free margin from your Futures wallet to the position automatically, and close it just before Binance would if nothing is left. Its API key can never withdraw. [Full guide](https://perpguard.com/binance-avoid-liquidation) · [en français](https://perpguard.com/fr/eviter-la-liquidation-binance).
+
 ## Further reading
 
 - [How to add margin to a Binance Futures position](https://perpguard.com/binance-add-margin), and how far it moves the liquidation price
