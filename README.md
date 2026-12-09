@@ -83,6 +83,11 @@ The same calculation, for every contract, with a live table by leverage:
 key. Disclosure: the bot is made by the author of this tool, and it also offers
 paid automatic margin top-ups on Binance.
 
+Binance itself adds margin automatically only inside its Futures Grid and DCA bots, so a position you
+open yourself has no automatic top-up. The bot's paid protection adds margin to isolated positions before
+the liquidation price, within a daily cap you set, and moves it back once the position is safe:
+[how it compares with Bybit's and MEXC's built-in switch](https://perpguard.com/binance-auto-add-margin).
+
 ## How to avoid liquidation on Binance Futures (short version)
 
 1. **Know your liquidation price** and keep room between it and the mark price: lower leverage, isolated margin. At 10x a BTCUSDT long is liquidated after a drop of about 9.6%; at 20x after about 4.6%.
