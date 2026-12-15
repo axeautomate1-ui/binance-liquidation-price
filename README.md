@@ -103,6 +103,8 @@ the liquidation price, within a daily cap you set, and moves it back once the po
 - [Mark price vs last price, live: the price Binance liquidates on](https://perpguard.com/binance-mark-price)
 - [Liquidated before your liquidation price?](https://perpguard.com/binance-liquidated-before-liquidation-price) Mark price, wrong chart, moving liquidation price
 - [Binance margin call: what it means](https://perpguard.com/binance-margin-call)
+- [Auto add margin to isolated positions (Python script, no dependencies)](https://gist.github.com/axeautomate1-ui/5ea91a7aff74c61eadba1046439c0f86): tops up the margin when the mark price gets close to the liquidation price, tested on the Binance demo
+- [What Binance actually charges at liquidation (measured)](https://gist.github.com/axeautomate1-ui/07c33fdd830e722c8dfe0a5fc41f06a9): the clearance fee is capped at the margin left, so the position loses all of it
 - [Best Binance liquidation alerts compared](https://perpguard.com/best-binance-liquidation-alert): six ways to be warned before liquidation, mark price or last price, warn or act
 - [binance-futures-liquidations-daily](https://github.com/axeautomate1-ui/binance-futures-liquidations-daily): how much is liquidated on Binance futures each day, longs vs shorts and by contract (CSV, updated daily)
 
