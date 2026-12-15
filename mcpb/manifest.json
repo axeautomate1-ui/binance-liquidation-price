@@ -1,0 +1,34 @@
+{
+  "manifest_version": "0.4",
+  "name": "binance-liquidation-price",
+  "display_name": "Binance Liquidation Price",
+  "version": "1.0.0",
+  "description": "Exact Binance USD-M futures liquidation price from Binance's own maintenance-margin brackets. Public data only: no API key, no account access, no orders.",
+  "author": {
+    "name": "axeautomate1-ui",
+    "url": "https://github.com/axeautomate1-ui"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axeautomate1-ui/binance-liquidation-price"
+  },
+  "server": {
+    "type": "uv",
+    "entry_point": "src/mcp_server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "src/mcp_server.py"]
+    }
+  },
+  "tools": [
+    {"name": "liquidation_price", "description": "Exact liquidation price of an isolated Binance USD-M position, its maintenance bracket and the % move to liquidation"},
+    {"name": "mark_price", "description": "Current Binance mark price of a contract (the price Binance liquidates on)"},
+    {"name": "distance_to_liquidation", "description": "% between the current mark price and a liquidation price"}
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "linux", "win32"],
+    "runtimes": {"python": ">=3.10"}
+  },
+  "keywords": ["binance", "futures", "liquidation", "crypto", "trading"],
+  "license": "MIT"
+}

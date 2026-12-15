@@ -10,8 +10,9 @@
   "version": "1.0.0",
   "packages": [
     {
-      "registryType": "oci",
-      "identifier": "ghcr.io/axeautomate1-ui/binance-liquidation-price:1.0.0",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/axeautomate1-ui/binance-liquidation-price/releases/download/v1.0.0/binance-liquidation-price-mcp.mcpb",
+      "fileSha256": "set-by-the-workflow",
       "transport": {
         "type": "stdio"
       }

@@ -63,12 +63,8 @@ python mcp_server.py
 {"mcpServers": {"binance-liquidation": {"command": "python", "args": ["/path/to/mcp_server.py"]}}}
 ```
 
-Or with Docker, nothing to install:
-
-```json
-{"mcpServers": {"binance-liquidation": {"command": "docker",
-  "args": ["run", "-i", "--rm", "ghcr.io/axeautomate1-ui/binance-liquidation-price:1.0.0"]}}}
-```
+For Claude Desktop, the one-click bundle (`.mcpb`) is attached to each
+[release](https://github.com/axeautomate1-ui/binance-liquidation-price/releases).
 
 Listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as
 `io.github.axeautomate1-ui/binance-liquidation-price`.
