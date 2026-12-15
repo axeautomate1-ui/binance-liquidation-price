@@ -63,6 +63,16 @@ python mcp_server.py
 {"mcpServers": {"binance-liquidation": {"command": "python", "args": ["/path/to/mcp_server.py"]}}}
 ```
 
+Or with Docker, nothing to install:
+
+```json
+{"mcpServers": {"binance-liquidation": {"command": "docker",
+  "args": ["run", "-i", "--rm", "ghcr.io/axeautomate1-ui/binance-liquidation-price:1.0.0"]}}}
+```
+
+Listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as
+`io.github.axeautomate1-ui/binance-liquidation-price`.
+
 Tools:
 
 - `liquidation_price(symbol, side, leverage, size_usdt=1000, entry_price=None)`: exact liquidation price, maintenance bracket, % move to liquidation

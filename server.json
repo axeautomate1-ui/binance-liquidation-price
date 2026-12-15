@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.axeautomate1-ui/binance-liquidation-price",
+  "title": "Binance Liquidation Price",
+  "description": "Exact Binance USD-M futures liquidation price from Binance's margin brackets. Public data, no key.",
+  "repository": {
+    "url": "https://github.com/axeautomate1-ui/binance-liquidation-price",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/axeautomate1-ui/binance-liquidation-price:1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
