@@ -69,6 +69,12 @@ For Claude Desktop, the one-click bundle (`.mcpb`) is attached to each
 Listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as
 `io.github.axeautomate1-ui/binance-liquidation-price`.
 
+[![binance-liquidation-price MCP server](https://glama.ai/mcp/servers/axeautomate1-ui/binance-liquidation-price/badges/score.svg)](https://glama.ai/mcp/servers/axeautomate1-ui/binance-liquidation-price)
+
+On [Glama](https://glama.ai/mcp/servers/axeautomate1-ui/binance-liquidation-price) you can browse the
+server's tools, check its quality score and try it online in the
+[MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
+
 Tools:
 
 - `liquidation_price(symbol, side, leverage, size_usdt=1000, entry_price=None)`: exact liquidation price, maintenance bracket, % move to liquidation
