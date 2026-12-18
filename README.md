@@ -1,5 +1,7 @@
 # binance-liquidation-price
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-axeautomate1-ui-binance-liquidation-price-5c4741b1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-axeautomate1-ui-binance-liquidation-price-5c4741b1)
+
 Exact liquidation price for Binance USD-M futures, computed from Binance's own
 maintenance-margin brackets. One file, Python standard library only, no API key
 needed.
