@@ -4,6 +4,8 @@ Exact liquidation price for Binance USD-M futures, computed from Binance's own
 maintenance-margin brackets. One file, Python standard library only, no API key
 needed.
 
+Every contract's max leverage and maintenance margin, as a web page: **[axeautomate1-ui.github.io/binance-liquidation-price](https://axeautomate1-ui.github.io/binance-liquidation-price/)** (updated daily).
+
 ```
 $ python binliq.py BTCUSDT long 20 --size 1000 --entry 100000
 BTCUSDT long 20x, 1,000 USDT at 100,000.00
