@@ -27,6 +27,25 @@ def usdt(x: float) -> str:
     return f"{x:,.0f}"
 
 
+def pages_par_contrat() -> dict[str, set[str]]:
+    """The per-contract data pages that exist, read from the site's sitemap."""
+    import re
+    trouve: dict[str, set[str]] = {"funding-rate": set(), "long-short-ratio": set()}
+    try:
+        def lire(u):
+            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r:
+                return r.read().decode("utf-8", "replace")
+        racine = lire(SITE + "/sitemap.xml")
+        cartes = [u for u in re.findall(r"<loc>([^<]+)</loc>", racine) if u.endswith(".xml")] or [None]
+        for u in cartes:
+            texte = racine if u is None else lire(u)
+            for genre, sym in re.findall(r"<loc>https://perpguard\.com/binance-(funding-rate|long-short-ratio)/([A-Z0-9]+)</loc>", texte):
+                trouve[genre].add(sym)
+    except OSError:
+        pass
+    return trouve
+
+
 def main() -> None:
     with urllib.request.urlopen(urllib.request.Request(API, headers=UA), timeout=60) as r:
         data = json.load(r)
@@ -38,8 +57,15 @@ def main() -> None:
         rows.append((s, lev[0], b[0][1], b[0][2], c.get("f") or 0, len(b)))
     rows.sort(key=lambda r: (-r[1], r[0]))
     e = html.escape
+    pages = pages_par_contrat()
+
+    def plus(s: str) -> str:
+        liens = [f'<a href="{SITE}/binance-{g}/{urllib.parse.quote(s)}">{t}</a>'
+                 for g, t in (("funding-rate", "funding"), ("long-short-ratio", "long/short")) if s in pages[g]]
+        return f'<span class="more"> · {" · ".join(liens)}</span>' if liens else ""
+
     body = "".join(
-        f'<tr><td><a href="{SITE}/binance-liquidation-calculator/{urllib.parse.quote(s)}">{e(s)}</a></td>'
+        f'<tr><td><a href="{SITE}/binance-liquidation-calculator/{urllib.parse.quote(s)}">{e(s)}</a>{plus(s)}</td>'
         f"<td>{lv}×</td><td>{usdt(cap)}</td><td>{mmr * 100:.2f}%</td><td>{fee * 100:.2f}%</td><td>{n}</td></tr>"
         for s, lv, cap, mmr, fee, n in rows)
     top = sum(1 for r in rows if r[1] == rows[0][1])
@@ -58,7 +84,7 @@ def main() -> None:
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}}
 main{{max-width:900px;margin:0 auto;padding:28px 18px 60px}}
 h1{{font-size:28px;line-height:1.2;margin:0 0 10px}} h2{{font-size:20px;margin:32px 0 8px}}
-a{{color:var(--accent)}} .soft{{color:var(--soft);font-size:14px}}
+a{{color:var(--accent)}} .soft{{color:var(--soft);font-size:14px}} .more{{color:var(--soft);font-size:13px}}
 input{{font:inherit;padding:8px 10px;width:100%;max-width:320px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}}
 .wrap{{overflow-x:auto}} table{{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:12px}}
 th,td{{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}}
