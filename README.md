@@ -112,6 +112,7 @@ the liquidation price, within a daily cap you set, and moves it back once the po
 
 ## Further reading
 
+- [Binance liquidation map, live](https://perpguard.com/binance-liquidation-map): estimated price levels where the next longs and shorts would be liquidated ([BTC](https://perpguard.com/binance-liquidation-map/BTCUSDT), [ETH](https://perpguard.com/binance-liquidation-map/ETHUSDT), [SOL](https://perpguard.com/binance-liquidation-map/SOLUSDT)); [open-source version](https://github.com/axeautomate1-ui/binance-liquidation-map)
 - [How to add margin to a Binance Futures position](https://perpguard.com/binance-add-margin), and how far it moves the liquidation price
 - [Stop-loss or liquidation: what each one costs](https://perpguard.com/binance-stop-loss-vs-liquidation)
 - [Mark price vs last price, live: the price Binance liquidates on](https://perpguard.com/binance-mark-price)
