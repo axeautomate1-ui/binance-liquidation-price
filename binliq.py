@@ -14,7 +14,8 @@ published by Binance:
 with WB the wallet balance of the position (size / leverage), q the
 quantity, E the entry price, side +1 for long and -1 for short, and mmr / cum
 the maintenance margin rate and amount of the bracket that contains the
-position's notional. Checked against the liquidation price Binance reports
+position's notional at the liquidation price (q * LP), recalculated when the
+position crosses a bracket boundary on the way there. Checked against the liquidation price Binance reports
 for a live isolated position: identical to the cent.
 
 --account reads BINANCE_API_KEY and BINANCE_API_SECRET from the environment.
@@ -72,11 +73,22 @@ def liquidation_price(rows, entry: float, leverage: float, notional: float,
                       side: int) -> float | None:
     """None when the position cannot be liquidated (long at 1x) or would be
     liquidated at once (leverage above what the bracket allows)."""
-    _, _, mmr, cum, _ = bracket_for(rows, notional)
+    # The bracket that applies is the one of the notional AT the liquidation
+    # price (quantity x LP), not at entry: recompute until it stops changing.
+    row = bracket_for(rows, notional)
+    lp = 0.0
+    for _ in range(len(rows) + 1):
+        _, _, mmr, cum, _ = row
+        lp = (entry * (1 - 1 / leverage - cum / notional) / (1 - mmr) if side > 0
+              else entry * (1 + 1 / leverage + cum / notional) / (1 + mmr))
+        if lp <= 0:
+            break
+        nxt = bracket_for(rows, notional * lp / entry)
+        if nxt == row:
+            break
+        row = nxt
     if side > 0:
-        lp = entry * (1 - 1 / leverage - cum / notional) / (1 - mmr)
         return lp if 0 < lp < entry else None
-    lp = entry * (1 + 1 / leverage + cum / notional) / (1 + mmr)
     return lp if lp > entry else None
 
 
@@ -142,6 +154,11 @@ def main() -> int:
     floor, cap, mmr, _, max_lev = bracket_for(rows, a.size)
     print(f"{symbol} {a.side} {a.leverage:g}x, {a.size:,.0f} USDT at {fmt(entry)}")
     print(f"bracket {floor:,.0f}-{cap:,.0f} USDT: maintenance {mmr * 100:.2f}%, max {max_lev}x")
+    if lp:
+        f2, c2, m2, _, _ = bracket_for(rows, a.size * lp / entry)
+        if (f2, c2) != (floor, cap):
+            print(f"at liquidation the notional is {a.size * lp / entry:,.0f} USDT: "
+                  f"bracket {f2:,.0f}-{c2:,.0f} USDT, maintenance {m2 * 100:.2f}% (used)")
     if max_lev and a.leverage > max_lev:
         print(f"warning: Binance allows at most {max_lev}x at this size; it would refuse this order")
     if lp is None:

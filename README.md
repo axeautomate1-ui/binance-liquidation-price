@@ -44,7 +44,9 @@ LP = (WB + cum - side * q * E) / (q * mmr - side * q)
 `WB` is the margin in the position (size / leverage), `q` the quantity, `E`
 the entry price, `side` +1 for a long and -1 for a short, and `mmr` / `cum` the
 maintenance margin rate and amount of the bracket that contains the position's
-notional. The brackets come from Binance's public endpoint, so every contract
+notional at the liquidation price (q × LP). When a position crosses a bracket
+boundary on the way there, the price is recalculated with the bracket that
+applies at liquidation. The brackets come from Binance's public endpoint, so every contract
 is covered and the numbers follow Binance when it changes them.
 
 Cross margin shares the whole wallet between positions: use `--account` to read

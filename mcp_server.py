@@ -51,6 +51,8 @@ def liquidation_price(symbol: str, side: str, leverage: float, size_usdt: float 
     sign = 1 if side == "long" else -1
     floor, cap, mmr, _, max_lev = binliq.bracket_for(rows, size_usdt)
     lp = binliq.liquidation_price(rows, entry, leverage, size_usdt, sign)
+    if lp:  # the bracket that applies is the one of the notional at the liquidation price
+        floor, cap, mmr, _, _ = binliq.bracket_for(rows, size_usdt * lp / entry)
     out = {"symbol": symbol, "side": side, "leverage": leverage, "size_usdt": size_usdt,
            "entry_price": entry, "maintenance_margin_rate": mmr,
            "bracket_usdt": [floor, cap], "max_leverage_at_this_size": max_lev}
